@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/top/top",
+    "pages/hotlist/hotlist",
+    "pages/remark/remark",
+    "pages/mine/mine",
+    "pages/more/more",
+    "pages/detail/detail",
+    "pages/hot/hot",
+    "pages/search/search",
+    "pages/total/total",
+    "pages/week/week",
+    "pages/weekdetail/weekdetail"
+  ],
+  "window": {
+    "backgroundColor": "#11659a",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#11659a",
+    "navigationBarTitleText": "默微",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "tabBar": {
+    "color": "#A2A9B0",
+    "selectedColor": "#fca106",
+    "backgroundColor": "#11659a",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/tab1.png",
+        "selectedIconPath": "images/icons/tab1-2.png"
+      },
+      {
+        "pagePath": "pages/remark/remark",
+        "text": "榜单",
+        "iconPath": "images/icons/tab2.png",
+        "selectedIconPath": "images/icons/tab2-2.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/icons/tab3.png",
+        "selectedIconPath": "images/icons/tab3-2.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+/* pages/detail/detail.wxss */
+page{
+  background-image: linear-gradient(to top, #521b04 0%, #684e48 100%);
+}
+.head{
+  padding: 2vw;
+  display: flex;
+}
+.head-img{
+  width: 300rpx;
+  height: 350rpx;
+  border-radius: 10rpx;
+  margin-bottom: 10rpx;
+  margin-right: 3.5vw;
+}
+.head-text{
+  display: flex;
+  width:70vw;
+  flex-direction:column;
+}
+.head-title{
+  color: #fff;
+  font-size: 60rpx;
+  font-weight: bold;
+  padding: 2vh;
+}
+.head-lable{
+  color: lightgray;
+  font-size: small;
+  padding-bottom: 2vw;
+}
+.button-row{
+  display: flex;
+  justify-content: space-between; /* 控制子项的水平间距，可改为 center 或 space-around */
+  align-items: center; /* 垂直居中 */
+  gap: 8px; /* 子项之间的固定间距 */
+  margin-top: 2vh; /* 外边距 */
+}
+.like{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #cccccc; /* 边框颜色 */
+  border-radius: 8px; /* 圆角 */
+  padding: 6px 8px; /* 内边距 */
+  background-color: #f5f5f5; /* 背景颜色 */
+  margin-top: 2vh;
+}
+.like-img{
+  width: 8vw;
+  height: 8vw;
+}
+.like-text{
+  color: #000;
+  font-weight: bold;
+}
+.introduction{
+  display: flex;
+  flex-direction:column;
+  padding: 2vw;
+  margin-bottom: 2vh;
+}
+.title{
+  color: #fff;
+  font-size: larger;
+  font-weight: bold;
+  padding-bottom: 2vh;
+}
+.in{
+  color: lightgray;
+}
+.grade{
+  display: flex;
+  flex-direction:column;
+  justify-content: center; 
+  border-radius: 8px; /* 圆角 */
+  padding: 6px 15px; /* 内边距 */
+  background-color: rgba(255, 255, 255, 0.2); /* 半透明背景 (白色, 50% 透明度) */
+  backdrop-filter: blur(5px); /* 可选: 背景模糊效果 */
+  width: 600rpx;
+  margin-left: 6vw;
+}
+.g-title{
+  color: #fff;
+  font-size: small;
+}
+.g-grade{
+  color: #fca106;
+  font-size: 80rpx;
+}
+.p-scoll-x{
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 10rpx;
+}
+.p-show{
+  display: inline-block;
+  margin-right: 20rpx;
+  text-align: center;
+}
+.person-image{
+  width: 200rpx;
+  height: 260rpx;
+  border-radius: 10rpx;
+  margin-bottom: 10rpx;
+}
+.person-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.person-text-name {
+  font-size: 30rpx;
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 5rpx; /* 留一点间距 */
+}
+.person-text-role {
+  font-size: 25rpx;
+  color: #fff;
+}
+.star-and-score{
+  display: flex;
+  align-items: center;
+  margin-left: 4vw;
+}
+.rating{
+  padding-left: 4vw;
+  display: flex;
+  gap: 1px;
+  padding-top: 0.5vh;
+}
+.star{
+  width: 42px;
+  height: 42px;
+}
+.score{
+  color: #fca106;
+  font-size: 80rpx;
+}

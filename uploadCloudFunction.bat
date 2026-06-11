@@ -1,0 +1,1 @@
+"D:\wechat\微信web开发者工具\cli.bat" cloud functions deploy --e cloud1-9gqthg1d3ad5aff7 --n quickstartFunctions --r --project "D:\Projects\Wechat\movie" --report_first --report

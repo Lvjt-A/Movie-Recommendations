@@ -1,0 +1,22 @@
+<!--pages/more/more.wxml-->
+<!--显示影片界面-->
+<view class= "show-movie">
+  <view wx:for="{{list}}" wx:key="{{index}}" class= "movie-for" bind:tap="gotohot" data-id="{{item.no}}">
+    <image class= "show-image" src="{{item.image}}"></image>
+    <image class= "show-image1" src="{{item.image1}}"></image>
+    <view class= "show-text-container">
+      <text class= "show-text-name">{{item.name}}</text>
+      <view class="star-and-score">
+      <view class="rating">
+        <block  wx:for="{{item.stars}}" wx:key="index">
+          <image class="star" src="{{item}}"></image>
+         </block>
+      </view>
+      <text class="score">{{ item.grade }}</text>
+    </view>
+      <text class= "show-label">{{item.label}}</text>
+      <text class= "show-introduction">{{item.introduction}}</text>
+    </view>
+    <view class="solid-border"></view>
+  </view>
+</view>

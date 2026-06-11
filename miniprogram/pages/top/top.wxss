@@ -1,0 +1,119 @@
+/* pages/top/top.wxss */
+.tab-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #11659a; /* 背景颜色 */
+  height: 45rpx;
+  position: fixed; /* 固定定位 */
+  top: 0; /* 距顶部 0 */
+  left: 0; /* 距左侧 0 */
+  width: 100%; /* 宽度占满屏幕 */
+  z-index: 999; /* 确保层级足够高，不被其他元素覆盖 */
+}
+
+/* 每个标签项 */
+.tab-item {
+  color: #ccc;
+  font-size: 16px;
+  flex: 1;
+  text-align: center;
+  line-height: 50rpx;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+/* 选中标签样式 */
+.tab-item.active {
+  color: black; /* 选中后字体颜色 */
+  background-color: #F6F6F6;
+  font-weight: bold;
+  position: relative;
+}
+
+/* 下划线 */
+.underline {
+  position: absolute;
+  bottom: 0;
+  width: 33.33%; /* 每个选项占三分之一宽度 */
+  height: 4rpx;
+  background-color: #fff;
+  transition: all 0.3s; /* 平滑过渡动画 */
+}
+.container{
+  display: flex;
+  padding: 0 1vw;
+  flex-direction: row;
+  margin-top: 4vw;
+  margin-left: 5vw;
+  align-items: center;
+}
+.photo{
+  width: 30vw; 
+  margin-right: 1vw;
+  border-radius: 10px;
+}
+swiper{
+  border-radius: 10px;
+  width: 53vw;
+  height: 23vh; 
+  overflow: hidden;
+  padding-left: 3vw;
+}
+.swiper-img{
+  width: 100%;
+  height: auto;
+  display: block;
+  
+}
+.info{
+  display: flex;
+  margin-left: 4vw;
+  margin-right: 4vw;
+  flex-direction: column;
+  padding-bottom: 2vh;
+  padding-top: 2vw;
+  border-bottom: 1px solid #b3c4ad;
+  box-sizing: border-box;
+}
+.first{
+  margin: 2vw;
+  display: flex;
+}
+.no{
+  font-size: 5vw;
+  padding-left: 2vw;
+  font-weight: bold;
+}
+.want{
+  width: 9vw;
+  margin-left: 47vw;
+}
+.star-and-score{
+  display: flex;
+  align-items: center;
+  margin-left: 4vw;
+}
+.rating {
+  display: flex;
+  gap: 3px;
+  padding-top: 0.5vh;
+}
+.star {
+  width: 14px;
+  height: 14px;
+}
+.score{
+  color: #fca106;
+  padding-left: 2vw;
+  font-size: 4vw;
+}
+.label{
+  color: gray;
+  font-size: 3vw;
+  padding-left: 4.5vw;
+}
+.summary{
+  margin-top:10vh;
+  padding-left: 4vw;
+}

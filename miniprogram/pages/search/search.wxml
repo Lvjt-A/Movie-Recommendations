@@ -1,0 +1,55 @@
+<!--pages/search/search.wxml-->
+
+  <!--<view class="search-bar" bind:tap="gotosearch">
+    <image class="search-img" src="https://636c-cloud1-9gqthg1d3ad5aff7-1334367416.tcb.qcloud.la/search1.png?sign=58351b9abeee9492559802998395b3e9&t=1736139627" ></image>
+    <input class="search-input" type="text" placeholder="请输入搜索内容" bindinput="onInput"/>
+  </view>-->
+  <view class= "search-bar">
+    <image class="search-img" src="https://636c-cloud1-9gqthg1d3ad5aff7-1334367416.tcb.qcloud.la/search1.png?sign=58351b9abeee9492559802998395b3e9&t=1736139627" ></image>
+    <input placeholder="请输入关键词" focus="{{inputFocus}}" bindfocus="onFocus" bindblur="onBlur" class= "search-input" />
+    <button wx:if="{{showSearch}}"
+      bindtap="quxiao" class= "btn-cancel"
+    >
+      取消
+    </button>
+  </view>
+  <view class="another-container">
+    <view wx:if="{{searchResult.length > 0}}">
+      <!-- 显示搜索结果列表 -->
+      <view class="search-list">
+        <view wx:if="{{showSearch && searchResult.length > 0}}">
+          <!-- 显示搜索结果列表 -->
+          <view class="search-list">
+            <view class="article-item" wx:for="{{searchResult}}" wx:key="index" bind:tap="gotomovie" data-id="{{item.num}}">
+              <image class="article-image" src="{{item.image}}"></image>
+              <view class="article-content">
+                <text class="article-title">{{item.name}}</text>
+                <view class="star-and-score">
+      <view class="rating">
+        <block  wx:for="{{item.stars}}" wx:key="index">
+          <image class="star" src="{{item}}"></image>
+         </block>
+      </view>
+      <text class="score">{{ item.grade }}</text>
+      
+    </view><text class= "label">{{item.label}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else>
+      <!-- 当搜索结果为空时显示暂无搜索结果 -->
+      <view class="no-result">暂无搜索结果</view>
+    </view>
+  </view>
+  
+  <!--
+  <view class= "search-result" wx:for="dataArray" wx:key="{{index}}">
+    <image class= "search-result-img" src="{{item.image}}"></image>
+    <text class= "search-result-name">{{item.name}}</text>
+  </view>
+</view>
+-->

@@ -1,0 +1,45 @@
+<!--pages/hot/hot.wxml-->
+<view class="tab-container">
+  <view class="tab-item {{activeIndex === 0 ? 'active' : ''}}" data-index="0" bindtap="onTabClick">
+    默微Top10
+  </view>
+  <view class="tab-item {{activeIndex === 1 ? 'active' : ''}}" data-index="1" bindtap="onTabClick">
+    周口碑榜
+  </view>
+  <view class="tab-item {{activeIndex === 2 ? 'active' : ''}}" data-index="2" bindtap="onTabClick">
+    热门榜
+  </view>
+</view>
+<view class="underline" style="left: {{activeIndex * 33.33}}"></view>
+
+
+<view style="height: 50rpx;"></view>
+
+<view wx:for="{{ list }}" wx:key="index" class="list">
+  <view class="container" bind:tap="gotohot" data-id="{{item.no}}">
+   <view>
+    <image class="yellow" src="https://636c-cloud1-9gqthg1d3ad5aff7-1334367416.tcb.qcloud.la/yellow.png?sign=93ecd4359063a3f16728a195cc952f61&t=1736162123" mode="widthFix"/>
+      <text class="num">{{ item.no }}</text>
+   </view>
+    <image src="{{ item.image }}" class="photo" mode="widthFix"/>
+  <view class="info">
+    <view class="first">
+      <text class="no">{{ item.name }}</text>
+    </view>
+    <view class="star-and-score">
+      <view class="rating">
+        <block  wx:for="{{item.stars}}" wx:key="index">
+          <image class="star" src="{{item}}"></image>
+         </block>
+      </view>
+      <text class="score">{{ item.grade }}</text>
+      <image bind:tap="wantinfo" data-id="{{ index }}" class="want" 
+      src="{{ want_img[index] }}" mode="widthFix"/>
+    </view>
+    <view>
+      <text class="label">{{ item.label }}</text>
+    </view>
+  </view>
+  </view>
+
+</view>

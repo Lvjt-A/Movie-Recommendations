@@ -1,0 +1,139 @@
+<!--pages/index/index.wxml-->
+<!--搜索框-->
+<view>
+  <view class="search-bar" bind:tap="gotosearch">
+    <image class="search-img" src="https://636c-cloud1-9gqthg1d3ad5aff7-1334367416.tcb.qcloud.la/search1.png?sign=58351b9abeee9492559802998395b3e9&t=1736139627" ></image>
+    <!--<input class="search-input" type="text" placeholder="请输入搜索内容"/>-->
+    <view class="search-input">点击输入搜索内容</view>
+  </view>
+</view>
+
+<view class= "headline">
+  <text class= "title">热映影片</text>
+  <image class= "arrow" src="https://636c-cloud1-9gqthg1d3ad5aff7-1334367416.tcb.qcloud.la/arrow.png?sign=e59fc8e3b0b046cc2c18ca7440f3cc8b&t=1736139644" bind:tap="gotomore"></image>
+  <!--<view class= "title">热映影片</view>-->
+</view>
+
+<!--横向滑动-->
+<scroll-view scroll-x="true"  class="view-movie-scoll-x">
+  <view wx:for="{{list}}" wx:key="{{index}}"  class="view-movie" bind:tap="gotohot" data-id="{{item.no}}">
+    <image class= "scoll-image" src="{{item.image}}" ></image>
+    <view class= "scoll-text-container">
+      <text class= "scoll-text-name">{{item.name}}</text>
+      <view class="star-and-score">
+        <view class="rating">
+          <block wx:for="{{ item.stars }}" wx:key="index">
+            <image class="star" src="{{item}}"></image>
+          </block>
+        </view>
+        <text class="score">{{ item.grade }}</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<!--榜单-->
+<scroll-view class="list-set" type="custom" scroll-x="true">
+ <item bind:tap="goTop" class="top-list-section">
+    <view>
+      <text class="hot-list-prefix">默微榜单\n</text>
+    </view>
+    <view class="hot-list-title">
+      <text class="top-list-title-text">默微电影Top10</text>
+    </view>
+    <view class="hot-list" wx:for="{{toplist}}" wx:key="index">
+      <view class="num">
+        <text>{{ index+1 }}</text>
+      </view>
+      <image src="{{item.image}}" class="hot-list-picture" mode="widthFix"/>
+      <view class="hot-list-info">
+        <text class="name">{{ item.name }}</text>
+        <view class="star-and-score1">
+          <view class="rating1">
+            <block  wx:for="{{item.stars}}" wx:key="index">
+              <image class="star1" src="{{item}}"></image>
+            </block>
+          </view>
+          <text class="score1">{{ item.grade }}</text>
+        </view>
+      </view>
+    </view>
+  </item>
+
+  <item class="week-list-section">
+    <view>
+      <text class="hot-list-prefix">默微榜单\n</text>
+    </view>
+    <view class="hot-list-title" bind:tap="gotoweek">
+      <text class="top-list-title-text">一周口碑电影榜</text>
+    </view>
+    <view class="hot-list" wx:for="{{weeklist}}" wx:key="index">
+      <view class="num">
+        <text>{{ index+1 }}</text>
+      </view>
+      <image src="{{item.image}}" class="hot-list-picture" mode="widthFix"/>
+      <view class="hot-list-info">
+        <text class="name">{{ item.name }}</text>
+        <view class="star-and-score1">
+          <view class="rating1">
+            <block  wx:for="{{item.stars}}" wx:key="index">
+              <image class="star1" src="{{item}}"></image>
+            </block>
+          </view>
+          <text class="score1">{{ item.grade }}</text>
+        </view>
+      </view>
+    </view>
+  </item>
+  <item bind:tap="goHot" class="hot-list-section">
+    <view>
+      <text class="hot-list-prefix">默微榜单\n</text>
+    </view>
+    <view class="hot-list-title">
+      <image class="hot-list-title-picture" src="https://636c-cloud1-9gqthg1d3ad5aff7-1334367416.tcb.qcloud.la/fire.png?sign=ee1eec27375c4592b1162d1587c1eeee&t=1736139513" mode="widthFix"/>
+      <text class="hot-list-title-text">实时热门电影</text>
+    </view>
+    <view class="hot-list" wx:for="{{hotlist}}" wx:key="index">
+      <view class="num">
+        <text>{{ index+1 }}</text>
+      </view>
+      <image src="{{item.image}}" class="hot-list-picture" mode="widthFix"/>
+      <view class="hot-list-info">
+        <text class="name">{{ item.name }}</text>
+        <view class="star-and-score1">
+          <view class="rating1">
+            <block  wx:for="{{item.stars}}" wx:key="index">
+              <image class="star1" src="{{item}}"></image>
+            </block>
+          </view>
+          <text class="score1">{{ item.grade }}</text>
+        </view>
+      </view>
+    </view>
+  </item>
+</scroll-view>
+
+<view class= "title">精彩影评</view>
+<scroll-view class= "comment-scroll" scroll-y="true">
+  <view class= "comments" wx:for="{{commentlist}}" wx:key="{{index}}" >
+    <view class="c-cc1">
+      <view class= "c-c">
+        <text class= "nickname">{{item.User_nickname}}</text>
+        <text class= "remark-body">{{item.CONTENT}}</text>
+      </view>
+      <view class= "movielist" data-id="{{ index }}" >
+        <image class= "movieimage" src="{{item.image}}"></image>
+      </view>
+    </view>
+    <view class= "button-row">
+      <view class= "like" bind:tap="likeinfo" data-id="{{ index }}">
+        <image class= "like-img" src="{{like_img[index]}}"></image>
+      </view>
+      <view class= "like" bind:tap="storeinfo" data-id="{{ index }}">
+        <image class= "like-img" src="{{store_img[index]}}"></image>
+      </view>
+    </view>
+    <view class="solid-border"></view>
+
+  </view>
+</scroll-view>

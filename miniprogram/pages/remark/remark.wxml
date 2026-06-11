@@ -1,0 +1,124 @@
+<!--pages/remark/remark.wxml-->
+<view class="tab-container">
+  <view class="tab-item {{activeIndex === 0 ? 'active' : ''}}" data-index="0" bindtap="onTabClick">
+    默微Top10
+  </view>
+  <view class="tab-item {{activeIndex === 1 ? 'active' : ''}}" data-index="1" bindtap="onTabClick">
+    周口碑榜
+  </view>
+  <view class="tab-item {{activeIndex === 2 ? 'active' : ''}}" data-index="2" bindtap="onTabClick">
+    热门榜
+  </view>
+</view>
+<view class="underline" style="left: {{activeIndex * 33.33}}"></view>
+
+
+
+<view wx:if="{{activeIndex == 0}}"> 
+  <view style="height: 40rpx;"></view>
+  <view wx:for="{{ toplist }}" wx:key="index" class="list1" bind:tap="gotodetail" data-id="{{item.no}}">
+  <view class="container1">
+    <image src="{{ item.image }}" class="photo1" mode="widthFix"/>
+    <swiper autoplay circular indicator-dots >
+      <swiper-item>
+        <image src="{{ item.swiper1 }}" mode="widthFix" class="swiper-img1"/>
+      </swiper-item>
+      <swiper-item>
+        <image src="{{ item.swiper2 }}" mode="widthFix" class="swiper-img1"/>
+      </swiper-item>
+      <swiper-item>
+        <image src="{{ item.swiper3 }}" mode="widthFix" class="swiper-img1"/>
+      </swiper-item>
+    </swiper>
+  </view>
+  <view class="info1">
+    <view class="first1">
+      <text class="no1">{{ item.no }}</text>
+      <text class="no1">{{ item.name }}</text>
+    </view>
+    <view class="star-and-score1">
+      <view class="rating1">
+        <block  wx:for="{{item.stars}}" wx:key="index">
+          <image class="star1" src="{{item}}"></image>
+         </block>
+      </view>
+      <text class="score1">{{ item.grade }}</text>
+      <image bind:tap="wantinfo" data-id="{{ index }}" class="want1" 
+      src="{{ want_img[index] }}" mode="widthFix"/>
+    </view>
+    <view>
+      <text class="label1">{{ item.label }}</text>
+    </view>
+    <view>
+      <text class="summary1">{{ item.summary }}</text>
+    </view>
+  </view>
+
+  </view>
+</view>
+
+<view wx:elif="{{activeIndex == 1}}"> 
+  <view style="height: 50rpx;"></view>
+  <view wx:for="{{ weeklist }}" wx:key="index" class="list2"
+  bind:tap="gotoweek" data-id="{{item.no}}">
+  <view class="container2">
+    <image src="{{ item.image }}" class="photo2" mode="widthFix"/>
+    <image src="{{ item.image1 }}" class="photo22" mode="widthFix"/>
+  </view>
+  <view class="info2">
+    <view class="first2">
+      <text class="no2">{{ item.no }}</text>
+      <text class="no2">{{ item.name }}</text>
+    </view>
+    <view class="star-and-score2">
+      <view class="rating2">
+        <block  wx:for="{{item.stars}}" wx:key="index">
+          <image class="star2" src="{{item}}"></image>
+         </block>
+      </view>
+      <text class="score2">{{ item.grade }}</text>
+      <image bind:tap="wantinfo" data-id="{{ index }}" class="want2" 
+      src="{{ want_img[index] }}" mode="widthFix"/>
+    </view>
+    <view>
+      <text class="label2">{{ item.label }}</text>
+    </view>
+    <view>
+      <text class="summary2">{{ item.intruduction }}</text>
+    </view>
+  </view>
+
+  </view>
+</view>
+
+<view wx:else="{{activeIndex == 2}}"> 
+  <view style="height: 70rpx;"></view>
+  <view wx:for="{{ hotlist }}" wx:key="index" class="list3" bind:tap="gotohot" data-id="{{item.no}}">
+  <view class="container3">
+   <view>
+    <image class="yellow3" src="https://636c-cloud1-9gqthg1d3ad5aff7-1334367416.tcb.qcloud.la/yellow.png?sign=93ecd4359063a3f16728a195cc952f61&t=1736162123" mode="widthFix"/>
+      <text class="num3">{{ item.no }}</text>
+   </view>
+    <image src="{{ item.image }}" class="photo3" mode="widthFix"/>
+  <view class="info3">
+    <view class="first3">
+      <text class="no3">{{ item.name }}</text>
+    </view>
+    <view class="star-and-score3">
+      <view class="rating3">
+        <block  wx:for="{{item.stars}}" wx:key="index">
+          <image class="star3" src="{{item}}"></image>
+         </block>
+      </view>
+      <text class="score3">{{ item.grade }}</text>
+      <image bind:tap="wantinfo" data-id="{{ index }}" class="want3" 
+      src="{{ want_img[index] }}" mode="widthFix"/>
+    </view>
+    <view>
+      <text class="label3">{{ item.label }}</text>
+    </view>
+  </view>
+  </view>
+
+</view>
+</view>

@@ -1,0 +1,167 @@
+.head{
+  display: flex;
+  flex-direction: column;
+  height:30vh;
+  background-color: #11659a;
+  align-items: center; /* 水平居中子元素 */
+  
+}
+.avatar_wrapper{
+  display: flex;
+  flex-direction: column;
+  
+}
+.head-img{
+  width: 20vh; /* 根据需要设置宽度 */
+  height: 20vh; /* 根据需要设置高度 */
+  border-radius: 50%; /* 设置为50%使元素变成圆形 */
+  overflow: hidden; /* 确保圆形外的内容被隐藏 */
+  margin-bottom: 1vh;
+  border: 1.5px solid #a38f7e;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 添加阴影效果 */
+  transition: transform 0.3s ease; /* 添加鼠标悬停时的缩放效果 */
+}
+.head-img:hover {
+  transform: scale(1.1); /* 鼠标悬停时图片放大 */
+}
+.head-nickname{
+  color: white;
+  font-size: 45rpx;
+  font-weight: bold;
+  margin-bottom: 0.5vh;
+  padding-left: 38vw;
+}
+.head-id{
+  color: #dacfc6;
+  font-size: small;
+  margin-bottom: 0.5vh;
+}
+.text-title{
+  font-weight: bold;
+  padding:2vh;
+  font-size: larger;
+}
+.view-movie-scoll-x{
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 10rpx;
+}
+.view-movie{
+  display: inline-block;
+  margin-right: 20rpx;
+  text-align: center;
+}
+.scoll-image{
+  width: 200rpx;
+  height: 250rpx;
+  border-radius: 10rpx;
+  margin-bottom: 10rpx;
+  padding-left: 2vw;
+}
+.scoll-text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.scoll-text-name {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 5rpx; /* 留一点间距 */
+}
+.scoll-text-grade {
+  font-size: 25rpx;
+  font-weight: bold;
+  color: #fca106;
+}
+.star-and-score{
+  display: flex;
+  align-items: center;
+  margin-left: 4vw;
+}
+.rating{
+  display: flex;
+  padding-top: 0.5vh;
+}
+.star{
+  width: 12px;
+  height: 12px;
+}
+.score{
+  color: #fca106;
+  font-size: 4vw;
+}
+.comment-scroll{
+  height:30vh;
+}
+.c-cc1{
+  display: flex;
+}
+.c-c{
+  display: flex;
+  flex-direction: column;
+  padding-left: 3vw;
+  padding-bottom: 1vh;
+}
+.nickname{
+  font-size: small;
+  padding-bottom: 1vh;
+}
+.remark-body{
+  font-size: 25rpx;
+  display: -webkit-box;
+  word-break: break-all;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 1vw;
+}
+.solid-border {
+  padding: 1vw;        /* 内边距 */
+  width: 100%;         /* 宽度 */
+  height: auto;          /* 高度自动适配内容 */
+  box-sizing: border-box; /* 确保边框在容器内 */
+  border-top: 1px solid darkgrey;
+}
+.unlogin-body {
+  background-color: #fff;
+  height: 100vh;
+  width: 100vw;
+}
+.unlogin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40%;
+}
+
+.unlogin .unlogin-image {
+  width: 150rpx;
+  height: 150rpx;
+}
+
+.unlogin .unlogin-btn {
+  margin-top: 50rpx;
+  width: 80%;
+  background-color: #11659a;
+  color: #fff;
+  height: 100rpx;
+  line-height: 2.1;
+}
+
+
+
+.avatarUrl {
+width: 100rpx;
+height: 100rpx;
+margin-left: auto;
+
+}
+
+.info .nickName {
+position: relative; left: -250rpx; top: 0rpx; width: 166rpx; display: flex; box-sizing: border-box; height: 54rpx;
+color:rgb(7, 7, 7);
+}

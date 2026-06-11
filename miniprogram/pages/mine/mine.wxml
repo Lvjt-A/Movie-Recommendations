@@ -1,0 +1,93 @@
+<view class= "user-info">
+<view class="unlogin-body" wx:if="{{ !login }}">
+        <view class="unlogin">
+            <image class="unlogin-image" src="/images/me.png"></image>
+            <button class="unlogin-btn" open-type="getUserInfo" bindtap="toLogin">微信一键登录</button>
+        </view>
+    </view>
+    <view class="login" wx:else >
+        <view class="head"  >
+        <button class="avatar_wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar" >
+          <image class="head-img" src="{{ avatarUrl }}"  ></image>
+        </button>
+        <input type="text" class="head-nickname" value="{{nickName}}" placeholder="请输入昵称" bindinput="onNickNameChange" />
+
+
+     
+        </view>
+    
+
+  <!--<view class= "head">
+    <image class= "head-img" src="https://636c-cloud1-9gqthg1d3ad5aff7-1334367416.tcb.qcloud.la/tab3.png?sign=a1b5d51023e3f1ac6cccc6762ebfb85c&t=1736167781"></image>
+    <text class= "head-nickname">用户昵称</text>
+  </view>-->
+  <view class= "info">
+    <view class="like-info">
+      <text class= "text-title">喜欢的电影</text>
+      <scroll-view class="view-movie-scoll-x" scroll-x="true">
+        <view wx:for="{{like_movie_list}}" wx:key="{{index}}"  class="view-movie" bind:tap="gotomovie" data-id="{{item.num}}">
+    <image class= "scoll-image" src="{{item.image}}" ></image>
+    <view class= "scoll-text-container">
+      <text class= "scoll-text-name">{{item.name}}</text>
+      <view class="star-and-score">
+        <view class="rating">
+          <block wx:for="{{ item.stars }}" wx:key="index">
+            <image class="star" src="{{item}}"></image>
+          </block>
+        </view>
+        <text class="score">{{ item.grade }}</text>
+      </view>
+    </view>
+  </view>
+      </scroll-view>
+    </view>
+    <view class="like-info">
+      <text class= "text-title">想看的电影</text>
+      <scroll-view class="view-movie-scoll-x" scroll-x="true">
+        <view wx:for="{{want_movie_list}}" wx:key="{{index}}"  class="view-movie" bind:tap="gotomovie" data-id="{{item.num}}">
+    <image class= "scoll-image" src="{{item.image}}" ></image>
+    <view class= "scoll-text-container">
+      <text class= "scoll-text-name">{{item.name}}</text>
+      <view class="star-and-score">
+        <view class="rating">
+          <block wx:for="{{ item.stars }}" wx:key="index">
+            <image class="star" src="{{item}}"></image>
+          </block>
+        </view>
+        <text class="score">{{ item.grade }}</text>
+      </view>
+    </view>
+  </view>
+      </scroll-view>
+    </view>
+    <view class="like-info">
+      <text class= "text-title">点赞的评论</text>
+      <scroll-view class= "comment-scroll" scroll-y="true">
+<view class= "comments" wx:for="{{likecommentlist}}" wx:key="{{index}}" >
+  <view class="c-cc1">
+  <view class= "c-c">
+    <text class= "nickname">{{item.User_nickname}}</text>
+    <text class= "remark-body">{{item.CONTENT}}</text>
+  </view>
+  </view>
+  <view class="solid-border"></view>
+</view>
+</scroll-view>
+    </view>
+    <view class="like-info">
+      <text class= "text-title">收藏的评论</text>
+      <scroll-view class= "comment-scroll" scroll-y="true">
+<view class= "comments" wx:for="{{starcommentlist}}" wx:key="{{index}}" >
+  <view class="c-cc1">
+  <view class= "c-c">
+    <text class= "nickname">{{item.User_nickname}}</text>
+    <text class= "remark-body">{{item.CONTENT}}</text>
+  </view>
+  </view>
+  <view class="solid-border"></view>
+</view>
+</scroll-view>
+    </view>
+  </view>
+</view>
+</view>

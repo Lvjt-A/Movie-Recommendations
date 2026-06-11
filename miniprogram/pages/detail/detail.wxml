@@ -1,0 +1,49 @@
+<!--pages/detail/detail.wxml-->
+<view class= "head" wx:for="{{list}}" wx:key="{{index}}">
+  <image class= "head-img" src="{{item.image}}"></image>
+  <view class= "head-text">
+    <text class="head-title">{{item.name}}</text>
+    <text class= "head-lable">{{item.label}}</text>
+    <view class= "button-row">
+    <view class= "like" bind:tap="likeinfo">
+    <image class= "like-img" src="{{like_img}}"></image>
+    <text class= "like-text">喜欢</text>
+    </view>
+    <view class= "like" bind:tap="wantinfo">
+    <image class= "like-img" src="{{want_img}}"></image>
+    <text class= "like-text">想看</text>
+    </view>
+    </view>
+  </view>
+</view>
+<!--评分-->
+<view class= "grade" wx:for="{{list}}" wx:key="{{index}}">
+  <text class= "g-title">评分</text>
+  <view class="star-and-score">
+    <text class="score">{{ item.grade }}</text>
+    <view class="rating">
+      <block wx:for="{{ item.stars }}" wx:key="index">
+        <image class="star" src="{{item}}"></image>
+      </block>
+    </view>
+  </view>
+</view>
+<!--简介-->
+<view class= "introduction" wx:for="{{list}}" wx:key="{{index}}">
+  <text class= "title">简介</text>
+  <text class= "in">{{item.introduction}}</text>
+</view>
+
+<!--演职员表-->
+<view class= "person">
+  <text class= "title">演职员表</text>
+  <scroll-view scroll-x="true"  class="p-scoll-x">
+  <view class= "p-show" wx:for="{{list1}}" wx:key="{{index}}">
+    <image class= "person-image"src="{{item.image}}"></image>
+    <view class= "person-text">
+      <text class= "person-text-name">{{item.person}}</text>
+      <text class= "person-text-role">{{item.role}}</text>
+    </view>
+  </view>
+  </scroll-view>
+</view>

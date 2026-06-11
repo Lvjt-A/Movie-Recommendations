@@ -1,0 +1,69 @@
+/* pages/more/more.wxss */
+.show-movie{
+  padding: 10rpx;
+}
+.movie-for{
+  margin-right: 20rpx;
+}
+.show-image{
+  width: 200rpx;
+  height: 300rpx;
+  border-radius: 10rpx;
+  padding-right: 1vw;
+}
+.show-image1{
+  width: 500rpx;
+  height:300rpx;
+  border-radius: 10rpx;
+}
+.show-text-container{
+
+  display: flex;
+  flex-direction:column;
+}
+.show-text-name{
+  font-size: larger;
+  font-weight: bold;
+}
+.show-text-grade{
+  font-weight: bold;
+  color: #fca106;
+}
+.show-label{
+  color: grey;
+  font-size: small;
+}
+.show-introduction{
+  font-size: 25rpx;
+  display: -webkit-box;
+  word-break: break-all;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 1vw;
+}
+.solid-border {
+  padding: 1vw;        /* 内边距 */
+  width: 100%;         /* 宽度 */
+  height: auto;          /* 高度自动适配内容 */
+  box-sizing: border-box; /* 确保边框在容器内 */
+  border-top: 1px solid darkgrey;
+}
+.star-and-score{
+  display: flex;
+  align-items: center;
+  margin-left: 2vw;
+}
+.rating{
+  display: flex;
+  padding-top: 0.5vh;
+}
+.star{
+  width: 15px;
+  height: 15px;
+}
+.score{
+  color: #fca106;
+  font-size: 4vw;
+}
